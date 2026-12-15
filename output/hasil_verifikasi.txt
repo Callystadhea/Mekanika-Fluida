@@ -1,0 +1,59 @@
+VERIFIKASI MODEL DAYA KALOR KOMPOR LPG
+Parameter: rho = 2.2 kg/m3, LHV = 4.600e+07 J/kg
+
+== V1. Hitung manual (math murni) vs hitung vektor (NumPy/pandas) ==
+[LOLOS] V1 manual = vektor (9 kombinasi, A, v, m_dot, Q) - galat relatif maksimum = 0.00e+00
+
+== V2. Nilai Tabel 2 paper (dibulatkan) vs hitung ulang penuh ==
+ d(mm)  dP(kPa)  Q tabel(W)  Q hitung(W)  galat Q(%)  galat v(%)  galat m(%)
+   0.6      2.0     1220.09    1220.0891     0.00007     0.00034      0.0893
+   0.6      2.8     1443.63    1443.6289     0.00008     0.00495      0.0534
+   0.6      3.3     1567.23    1567.2328     0.00018     0.00412      0.0872
+   0.7      2.0     1660.68    1660.6768     0.00019     0.00034      0.0046
+   0.7      2.8     1964.94    1964.9393     0.00003     0.00495      0.0376
+   0.7      3.3     2133.18    2133.1780     0.00009     0.00412      0.0573
+   0.8      2.0     2169.05    2169.0473     0.00012     0.00034      0.0992
+   0.8      2.8     2566.45    2566.4514     0.00005     0.00495      0.0136
+   0.8      3.3     2786.19    2786.1917     0.00006     0.00412      0.0505
+Galat maksimum: Q = 0.00019%, v = 0.00495%, m_dot = 0.0992%
+[LOLOS] V2 Tabel 2 paper konsisten dengan hitung ulang (sebatas pembulatan) - maks galat Q 0.00019%, v 0.00495%, m_dot 0.0992%
+[LOLOS] V2 galat Q < 0,001% dan galat m_dot < 0,1% (klaim Tabel 3 paper)
+
+== V3. Kasus batas ==
+[LOLOS] V3a dP = 0  ->  v = 0 dan Q = 0
+[LOLOS] V3b d = 0   ->  A = 0 dan Q = 0
+
+== V4. Konsistensi skala Q ~ d^2 * sqrt(dP) ==
+Rasio Q(d 0.8/0.6) = 1.777778; teori (d_hi/d_lo)^2 = 1.777778
+Rasio Q(dP 3.3/2.0) = 1.284523; teori sqrt(P_hi/P_lo) = 1.284523
+[LOLOS] V4a rasio Q terhadap d = (d_hi/d_lo)^2
+[LOLOS] V4b rasio Q terhadap dP = sqrt(P_hi/P_lo)
+  Luas penampang: d tengah vs d min          hitung   36.111%  paper    36.11%
+  Luas penampang: d max vs d min             hitung   77.778%  paper    77.78%
+  Kecepatan: P standar vs P min              hitung   18.322%  paper    18.32%
+  Kecepatan: P max vs P min                  hitung   28.452%  paper    28.45%
+  Daya kalor: d max vs d min (P konstan)     hitung   77.778%  paper    77.78%
+  Daya kalor: P max vs P min (d konstan)     hitung   28.452%  paper    28.45%
+  Daya kalor: P min vs P standar             hitung  -15.485%  paper   -15.48%
+  Daya kalor: P max vs P standar             hitung    8.562%  paper     8.56%
+[LOLOS] V4c semua persentase di paper (36,11; 77,78; 18,32; 28,45; -15,48; 8,56) cocok
+
+== V5. Asumsi tak termampatkan ==
+dP maksimum / P_atm = 3.3/101.3 = 3.26%
+[LOLOS] V5 dP maksimum < 5% dari tekanan atmosfer - 3.26%
+
+== V6. Debit volume pada rho asumsi (Bagian 3.7) ==
+Debit volume: 0.723 - 1.652 L/menit
+[LOLOS] V6 debit volume sekitar 0,7 - 1,7 L/menit (angka di paper) - 0.72 - 1.65
+
+== V7. Sensitivitas galat masukan 1% (Bagian 3.7) ==
+Galat +1% pada d  -> Q berubah 2.010%  (teori ~2%)
+Galat +1% pada dP -> Q berubah 0.499%  (teori ~0,5%)
+[LOLOS] V7 galat 1% d -> ~2% Q dan 1% dP -> ~0,5% Q
+
+== V8. Monotonisitas ==
+[LOLOS] V8 Q naik monoton terhadap d (semua tekanan)
+[LOLOS] V8 Q naik monoton terhadap dP (semua diameter)
+
+RINGKASAN: 13/13 pemeriksaan lolos.
+Catatan: verifikasi ini memeriksa ketepatan perhitungan terhadap persamaan yang sama. Validasi terhadap data eksperimen atau koefisien pelepasan (Cd) belum dilakukan.
