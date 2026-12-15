@@ -1,0 +1,10 @@
+{
+  "_catatan": "Ubah nilai di bawah ini untuk menjalankan ulang seluruh perhitungan tanpa menyentuh kode.",
+  "diameter_injektor_mm": [0.6, 0.7, 0.8],
+  "tekanan_regulator_kpa": [2.0, 2.8, 3.3],
+  "massa_jenis_lpg_kg_m3": 2.2,
+  "lhv_j_per_kg": 46000000,
+  "tekanan_atmosfer_kpa": 101.3,
+  "jumlah_titik_kurva": 101,
+  "folder_keluaran": "output"
+}
